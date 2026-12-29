@@ -1,0 +1,12 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2026 Shubham Vishwakarma <shubhamvis98@fossfrog.in>
+
+START=97
+USE_PROCD=1
+
+start_service() {
+	procd_open_instance
+	procd_set_param command /usr/bin/modem-leds
+	procd_set_param respawn
+	procd_close_instance
+}
